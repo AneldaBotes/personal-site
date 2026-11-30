@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Society &amp; Culture · IELTS Speaking Lab (Band 7)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#22183A; --ink-soft:#5A5070; --paper:#F6F3EE; --card:#FBFAF7;
+    --gold:#E0A234; --gold-soft:#F8EBD2; --gold-text:#8E5410;
+    --violet:#7A5CC0; --violet-soft:#E6E1F2; --violet-text:#5B3F99;
+    --line:#E3DDD3; --good:#2E7D5B; --good-soft:#DDF0E6; --bad:#B2432C; --bad-soft:#F8DED7;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Nunito Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  header{background:var(--ink);color:#F6F3EE;padding:26px 20px 34px;text-align:center;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--gold);right:-120px;top:-150px;opacity:.9}
+  header::after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:var(--violet);left:-40px;bottom:-60px}
+  header>*{position:relative;z-index:1}
+  .back{display:inline-block;margin-bottom:12px;color:#D3CBE3;text-decoration:none;font-weight:600;font-size:.9rem}
+  .back:hover{color:var(--gold)}
+  .eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#F2C46B;font-weight:700}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(1.9rem,4.5vw,3rem);margin:.15em 0 .1em}
+  header p{margin:0;color:#D3CBE3}
+  nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:18px 12px;margin-top:-22px;position:relative;z-index:2}
+  nav button{border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:700 .95rem 'Nunito Sans',sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;transition:.15s}
+  nav button.active,nav button:hover{background:var(--ink);color:#fff}
+  main{max-width:920px;margin:0 auto;padding:0 16px 60px}
+  section{display:none}
+  section.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 8px 28px rgba(34,24,58,.07)}
+  .intro{color:var(--ink-soft);margin:0 0 16px;text-align:center}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .btn{border:none;background:var(--ink);color:#fff;font:700 1rem 'Nunito Sans',sans-serif;padding:13px 26px;border-radius:14px;cursor:pointer;transition:transform .1s,background .15s}
+  .btn:hover{background:#3A2C5C}.btn:active{transform:scale(.97)}
+  .btn.gold{background:var(--gold);color:var(--ink)}.btn.gold:hover{background:#CF9128}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+  .bar span{display:block;height:100%;background:var(--violet);transition:width .3s}
+  .meta{text-align:center;color:var(--ink-soft);font-weight:600;font-size:.92rem}
+  .q{font-family:Fraunces,Georgia,serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;text-align:center;margin:16px 0 20px;line-height:1.3}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .opt{border:2px solid var(--line);background:var(--card);padding:14px;border-radius:12px;font:700 1rem 'Nunito Sans',sans-serif;cursor:pointer;color:var(--ink);transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--ink)}
+  .opt.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .feedback{margin-top:16px;padding:16px 18px;border-radius:14px;background:var(--violet-soft);display:none}
+  .feedback.show{display:block;animation:fade .25s ease}
+  .feedback b{color:var(--violet-text)}
+  .result{text-align:center;padding:16px}
+  .result .big{font:800 3rem Fraunces,serif;color:var(--gold-text)}
+
+  /* Builder */
+  .builder-q{background:var(--ink);color:#F6F3EE;border-radius:14px;padding:16px 20px;font-family:Fraunces,Georgia,serif;font-size:1.25rem;text-align:center;margin-bottom:18px}
+  .slots{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+  .slot{display:flex;gap:12px;align-items:stretch;min-height:56px}
+  .slot .lab{flex:none;width:68px;border-radius:12px;background:var(--gold);color:var(--ink);font:800 1.4rem Fraunces,serif;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1}
+  .slot .lab small{font:700 .58rem 'Nunito Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+  .slot .lab.plus{background:var(--ink);color:#F2C46B}
+  .slot .fill{flex:1;border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:.98rem;color:var(--ink-soft);display:flex;align-items:center;cursor:pointer;background:var(--card)}
+  .slot .fill.filled{border-style:solid;border-color:#CBC3E3;color:var(--ink);background:#fff}
+  .slot .fill.ok{border-color:var(--good);background:var(--good-soft)}
+  .slot .fill.no{border-color:var(--bad);background:var(--bad-soft)}
+  .pool{display:flex;flex-direction:column;gap:8px}
+  .chip{text-align:left;border:2px solid var(--line);background:var(--gold-soft);padding:12px 14px;border-radius:12px;font:600 .98rem 'Nunito Sans',sans-serif;color:var(--ink);cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--gold)}
+  .hint{font-size:.88rem;color:var(--ink-soft);text-align:center;margin:10px 0 0}
+
+  /* Timer */
+  .stage{border:2px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;background:linear-gradient(135deg,#fff,#FBF7F1);margin:16px 0}
+  .tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--violet-soft);color:var(--violet-text)}
+  .timer-wrap{display:flex;justify-content:center;margin:14px 0}
+  .ring{position:relative;width:120px;height:120px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 2rem Fraunces,serif}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px}
+  .check{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:700;user-select:none;background:var(--card)}
+  .check input{width:20px;height:20px;accent-color:var(--violet)}
+  .check.on{border-color:var(--violet);background:var(--violet-soft)}
+  .phrases{display:none;margin-top:14px;background:var(--gold-soft);border-radius:14px;padding:14px 18px;font-size:.95rem}
+  .phrases.show{display:block}
+  .phrases p{margin:4px 0}
+  .phrases b{color:var(--gold-text)}
+  footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:20px}
+  @media(max-width:540px){.panel{padding:18px}.slot .lab{width:58px}.slot .lab small{font-size:.5rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="ielts.html">← IELTS materials</a>
+  <div class="eyebrow">IELTS Speaking · Band 7</div>
+  <h1>Society &amp; Culture</h1>
+  <p>Practise Part 3 with the O.R.E.O. Plus model</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="focus">🎯 Focus Finder</button>
+  <button data-tab="builder">🧩 O.R.E.O. Builder</button>
+  <button data-tab="timer">⏱️ Part 3 Practice</button>
+  <button data-tab="colloc">📚 Collocations</button>
+</nav>
+
+<main>
+
+  <!-- FOCUS FINDER -->
+  <section id="focus" class="active">
+    <div class="panel">
+      <p class="intro">Read the Part 3 question. What is it asking about? Choose the focus, then see what your <b>Plus</b> should be.</p>
+      <div id="focusBody"></div>
+    </div>
+  </section>
+
+  <!-- BUILDER -->
+  <section id="builder">
+    <div class="panel">
+      <p class="intro">Put the sentences in the right order to build a Band 7 answer. Tap a sentence to place it, tap a slot to take it back.</p>
+      <div id="builderBody"></div>
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <section id="timer">
+    <div class="panel">
+      <p class="intro">Get a random question, think for a moment, then answer for up to 60 seconds. Tick each step you used.</p>
+      <div class="row">
+        <button class="btn gold" id="newQ">New question</button>
+        <button class="btn" id="tStart" disabled>Start 60 seconds</button>
+        <button class="btn ghost" id="showPh">Phrase bank</button>
+      </div>
+      <div class="stage">
+        <span class="tag" id="tTag">Part 3</span>
+        <p class="q" id="tQ" style="margin-bottom:6px">Press <em>New question</em> to begin.</p>
+        <button class="btn ghost" id="revealFocus" style="display:none;padding:8px 16px;font-size:.9rem">Show the focus</button>
+      </div>
+      <div class="timer-wrap">
+        <div class="ring">
+          <svg width="120" height="120">
+            <circle cx="60" cy="60" r="52" stroke="#E3DDD3" stroke-width="10" fill="none"/>
+            <circle id="tArc" cx="60" cy="60" r="52" stroke="#7A5CC0" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/>
+          </svg>
+          <div class="num" id="tNum">60</div>
+        </div>
+      </div>
+      <div class="checks" id="checks"></div>
+      <div class="phrases" id="phrases">
+        <p><b>O</b> From my perspective, … · On the whole, I’d say that …</p>
+        <p><b>R</b> This is largely because … · The main driving force behind this is …</p>
+        <p><b>E</b> Take … as an example. · A case in point is …</p>
+        <p><b>O</b> So, all things considered, … · That’s why I’d still argue that …</p>
+        <p><b>+</b> If this trend continues, … · In the long run, … · One way to tackle this would be to …</p>
+        <p><b>Hedge</b> To some extent, … · It largely depends on … · Admittedly, …</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLOCATIONS -->
+  <section id="colloc">
+    <div class="panel">
+      <p class="intro">Choose the word that completes the collocation.</p>
+      <div id="collocBody"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Society &amp; Culture · IELTS Speaking practice</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const FOCUS = {
+  Evaluation:{plus:"Prediction: what will happen if this continues, or disappears?", ex:"If this trend continues, …"},
+  Causes:{plus:"Consequences: what could this cause lead to?", ex:"As a result, this could lead to …"},
+  Effects:{plus:"Prediction: how might this effect develop in the future?", ex:"In the long run, this effect may …"},
+  Solutions:{plus:"Another solution, or the long-term outcome of yours.", ex:"In addition, … / Over time, this would …"}
+};
+const focusQs = [
+  ["Are traditions losing their importance today?","Evaluation"],
+  ["How important is it for children to learn about their own culture?","Evaluation"],
+  ["Is it necessary to preserve old buildings in modern cities?","Evaluation"],
+  ["Why do some young people feel disconnected from their roots?","Causes"],
+  ["Why are fewer people learning traditional crafts?","Causes"],
+  ["Why do many people prefer foreign films and music?","Causes"],
+  ["How has globalisation affected Vietnamese culture?","Effects"],
+  ["How has social media changed the way people celebrate festivals?","Effects"],
+  ["What impact does tourism have on local communities?","Effects"],
+  ["How can governments protect cultural heritage?","Solutions"],
+  ["What can be done to stop local languages from disappearing?","Solutions"],
+  ["How could schools help young people value their traditions?","Solutions"]
+];
+const extraQs = [
+  "How do cultural values shape people’s lifestyles and choices?",
+  "Should schools teach traditional arts and customs?",
+  "Can a person be both modern and traditional?",
+  "What will Vietnamese culture look like in 30 years?"
+];
+const builds = [
+  {q:"Are traditions losing their importance today?", s:[
+    "To some extent, yes, although I wouldn’t say they’re disappearing altogether.",
+    "This is largely because globalisation exposes young people to Western lifestyles, so many customs now seem less relevant to them.",
+    "Take Tết as an example. A generation ago, families spent weeks preparing, whereas now many simply buy everything ready-made.",
+    "So, all things considered, I’d still argue that core values like respect for family remain deeply rooted.",
+    "If this trend continues, though, some rituals may survive only as tourist attractions."]},
+  {q:"Why do some young people feel disconnected from their roots?", s:[
+    "I think the main cause is that their daily lives are very different from their grandparents’.",
+    "Most of them grow up in big cities, study in English and spend hours online, so traditional customs rarely fit into their routines.",
+    "For instance, many teenagers in Ho Chi Minh City know more about K-pop idols than about the legends behind our own festivals.",
+    "So, in short, it’s less about rejecting their culture and more about distance from it.",
+    "As a consequence, some traditions may lose their meaning and become just another day off work."]},
+  {q:"How has tourism affected local culture?", s:[
+    "On the whole, I’d say tourism has had a mixed effect on local culture.",
+    "It brings money that helps communities restore temples and keep crafts alive, but it can also turn rituals into performances.",
+    "Hội An is a case in point: the old town is beautifully preserved, yet many residents have moved out and the streets are full of souvenir shops.",
+    "So, all things considered, the benefits are real, but they come at a cost.",
+    "If visitor numbers keep rising, local authorities may need to limit them to protect what makes these places special."]},
+  {q:"How can governments protect cultural heritage?", s:[
+    "In my view, the most effective solution is to make heritage part of everyday education.",
+    "This is mainly because people only protect what they understand and feel proud of.",
+    "In Japan, for example, schoolchildren regularly take part in local festivals and learn traditional arts, which keeps them alive.",
+    "That’s why I believe education matters more than simply funding museums.",
+    "In addition, governments could offer tax breaks to families who run traditional craft businesses, protecting these skills in the long term."]}
+];
+const SLOTS = [["O","Opinion"],["R","Reason"],["E","Example"],["O","Restate"],["+","Plus"]];
+const collocs = [
+  {s:"Many families still ___ traditions such as ancestor worship.", a:"uphold", o:["uphold","raise","hold up","carry"]},
+  {s:"Living abroad, it’s easy to lose touch with your ___.", a:"roots", o:["roots","seeds","stems","bases"]},
+  {s:"Festivals help to foster a sense of ___.", a:"belonging", o:["belonging","owning","joining","fitting"]},
+  {s:"Respect for elders is deeply ___ in Vietnamese culture.", a:"rooted", o:["rooted","planted","seeded","fixed"]},
+  {s:"Ho Chi Minh City is a melting ___ of cultures.", a:"pot", o:["pot","pan","bowl","point"]},
+  {s:"Skills are passed ___ from generation to generation.", a:"down", o:["down","out","off","under"]},
+  {s:"Some people fear that globalisation will ___ local identity.", a:"erode", o:["erode","elude","evoke","exceed"]},
+  {s:"Hội An has a rich cultural ___.", a:"heritage", o:["heritage","heirloom","inheritance","ancestry"]},
+  {s:"My grandparents live in a close-___ community.", a:"knit", o:["knit","tied","bound","woven"]},
+  {s:"Newcomers sometimes feel pressure to ___ into the local culture.", a:"assimilate", o:["assimilate","absorb","combine","simulate"]},
+  {s:"Cities should celebrate cultural ___ instead of fearing it.", a:"diversity", o:["diversity","diversion","difference","mixture"]},
+  {s:"Many old customs are now seen as ___ by young people.", a:"outdated", o:["outdated","overdue","outgoing","old-aged"]}
+];
+
+/* ---------- HELPERS ---------- */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function beep(f=700,d=.15){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d);}catch(e){}}
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- TABS ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); $(b.dataset.tab).classList.add("active");
+});
+
+/* ---------- FOCUS FINDER ---------- */
+let fDeck=[], fi=0, fScore=0;
+function startFocus(){ fDeck=shuffle(focusQs).slice(0,8); fi=0; fScore=0; showFocus(); }
+function showFocus(){
+  if(fi>=fDeck.length){
+    const m=fScore>=7?"Excellent: you read questions like an examiner. 🌟":fScore>=5?"Good work! Review the ones you missed.":"Keep practising: ask yourself “how important, why, what effect, or how to fix?”";
+    $("focusBody").innerHTML=`<div class="result"><div class="big">${fScore} / ${fDeck.length}</div><p>${m}</p><button class="btn gold" id="fAgain">Play again</button></div>`;
+    $("fAgain").onclick=startFocus; return;
+  }
+  const [q,ans]=fDeck[fi];
+  $("focusBody").innerHTML=`
+    <div class="bar"><span style="width:${fi/fDeck.length*100}%"></span></div>
+    <p class="meta">Question ${fi+1} of ${fDeck.length} · Score ${fScore}</p>
+    <p class="q">“${esc(q)}”</p>
+    <div class="opts">${Object.keys(FOCUS).map(k=>`<button class="opt">${k}</button>`).join("")}</div>
+    <div class="feedback" id="fFb"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="fNext" style="display:none">Next →</button></div>`;
+  document.querySelectorAll("#focusBody .opt").forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===ans;
+    document.querySelectorAll("#focusBody .opt").forEach(x=>{x.disabled=true; if(x.textContent===ans) x.classList.add("right");});
+    if(!ok) b.classList.add("wrong");
+    if(ok){fScore++;beep(760);} else beep(220,.25);
+    const fb=$("fFb"); fb.classList.add("show");
+    fb.innerHTML=`<b>${ok?"Correct!":"Not quite: it’s "+ans+"."}</b><br>Your Plus: ${FOCUS[ans].plus}<br><i>Try: “${FOCUS[ans].ex}”</i>`;
+    $("fNext").style.display="inline-block";
+  });
+  $("fNext").onclick=()=>{fi++;showFocus();};
+}
+startFocus();
+
+/* ---------- BUILDER ---------- */
+let bOrder=shuffle(builds.map((_,i)=>i)), bi=0, placed=[], pool=[];
+function startBuild(){
+  const b=builds[bOrder[bi%builds.length]];
+  placed=[null,null,null,null,null];
+  pool=shuffle(b.s.map((t,i)=>({t,i})));
+  renderBuild();
+}
+function renderBuild(checked=false){
+  const b=builds[bOrder[bi%builds.length]];
+  $("builderBody").innerHTML=`
+    <p class="meta">Answer ${bi%builds.length+1} of ${builds.length}</p>
+    <div class="builder-q">“${esc(b.q)}”</div>
+    <div class="slots">${SLOTS.map(([l,n],k)=>{
+      const p=placed[k]; let cls="fill"+(p?" filled":"");
+      if(checked&&p) cls+=p.i===k?" ok":" no";
+      return `<div class="slot"><div class="lab${l==="+"?" plus":""}">${l}<small>${n}</small></div><div class="${cls}" data-k="${k}">${p?esc(p.t):"Tap a sentence below"}</div></div>`;}).join("")}
+    </div>
+    <div class="pool">${pool.map((p,j)=>`<button class="chip" data-j="${j}">${esc(p.t)}</button>`).join("")}</div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn gold" id="bCheck" ${placed.includes(null)?"disabled":""}>Check my order</button>
+      <button class="btn ghost" id="bReset">Reset</button>
+      <button class="btn" id="bNext">Next answer →</button>
+    </div>
+    <p class="hint" id="bMsg"></p>`;
+  document.querySelectorAll("#builderBody .chip").forEach(c=>c.onclick=()=>{
+    const k=placed.indexOf(null); if(k<0) return;
+    placed[k]=pool.splice(+c.dataset.j,1)[0]; beep(500,.05); renderBuild();
+  });
+  document.querySelectorAll("#builderBody .fill").forEach(f=>f.onclick=()=>{
+    const k=+f.dataset.k; if(!placed[k]) return;
+    pool.push(placed[k]); placed[k]=null; renderBuild();
+  });
+  $("bCheck").onclick=()=>{
+    const right=placed.filter((p,k)=>p&&p.i===k).length;
+    renderBuild(true);
+    $("bMsg").innerHTML = right===5 ? "<b style='color:#2E7D5B'>Perfect! All five steps are in the right order. 🎉</b> Now read it aloud in under 60 seconds."
+      : `<b>${right} of 5 correct.</b> Tap the red sentences to move them, then check again.`;
+    beep(right===5?880:300,.25);
+  };
+  $("bReset").onclick=startBuild;
+  $("bNext").onclick=()=>{bi++;startBuild();};
+}
+startBuild();
+
+/* ---------- PART 3 PRACTICE ---------- */
+const allQs=[...focusQs.map(([q,f])=>({q,f})),...extraQs.map(q=>({q,f:null}))];
+let tDeck=[], cur=null, tInt=null; const CIRC=326.7;
+const CHECKS=["O · Opinion","R · Reason","E · Example","O · Restate","+ · Plus","Hedge"];
+$("checks").innerHTML=CHECKS.map((c,i)=>`<label class="check" id="ck${i}"><input type="checkbox">${c}</label>`).join("");
+document.querySelectorAll(".check input").forEach(inp=>inp.onchange=()=>{
+  inp.parentElement.classList.toggle("on",inp.checked);
+  const n=document.querySelectorAll(".check input:checked").length;
+  if(n===CHECKS.length) beep(880,.3);
+});
+function resetTimer(){clearInterval(tInt);tInt=null;$("tArc").style.strokeDashoffset=0;$("tNum").textContent="60";$("tStart").textContent="Start 60 seconds";}
+$("newQ").onclick=()=>{
+  if(!tDeck.length) tDeck=shuffle(allQs);
+  cur=tDeck.pop(); resetTimer();
+  $("tQ").textContent="“"+cur.q+"”"; $("tTag").textContent="Part 3";
+  $("revealFocus").style.display=cur.f?"inline-block":"none";
+  $("tStart").disabled=false;
+  document.querySelectorAll(".check input").forEach(i=>{i.checked=false;i.parentElement.classList.remove("on");});
+};
+$("revealFocus").onclick=()=>{ if(cur&&cur.f){ $("tTag").textContent="Focus: "+cur.f; $("revealFocus").style.display="none"; } };
+$("tStart").onclick=()=>{
+  if(tInt){resetTimer();return;}
+  let left=60; $("tStart").textContent="Stop";
+  tInt=setInterval(()=>{
+    left--; $("tNum").textContent=left; $("tArc").style.strokeDashoffset=CIRC*(1-left/60);
+    if(left===15) beep(600,.1);
+    if(left<=0){clearInterval(tInt);tInt=null;beep(880,.5);$("tStart").textContent="Start 60 seconds";$("tNum").textContent="✓";}
+  },1000);
+};
+$("showPh").onclick=()=>{ $("phrases").classList.toggle("show"); };
+
+/* ---------- COLLOCATIONS ---------- */
+let cDeck=[], ci=0, cScore=0;
+function startColloc(){ cDeck=shuffle(collocs).slice(0,10); ci=0; cScore=0; showColloc(); }
+function showColloc(){
+  if(ci>=cDeck.length){
+    const m=cScore>=9?"Outstanding: these will sound natural in your answers. 🌟":cScore>=7?"Great job! 👏":"Good effort: try again to lock them in.";
+    $("collocBody").innerHTML=`<div class="result"><div class="big">${cScore} / ${cDeck.length}</div><p>${m}</p><button class="btn gold" id="cAgain">Play again</button></div>`;
+    $("cAgain").onclick=startColloc; return;
+  }
+  const it=cDeck[ci];
+  $("collocBody").innerHTML=`
+    <div class="bar"><span style="width:${ci/cDeck.length*100}%"></span></div>
+    <p class="meta">Question ${ci+1} of ${cDeck.length} · Score ${cScore}</p>
+    <p class="q">${esc(it.s).replace("___",'<span id="blank" style="display:inline-block;min-width:110px;border-bottom:3px solid #E0A234">&nbsp;</span>')}</p>
+    <div class="opts">${shuffle(it.o).map(o=>`<button class="opt">${o}</button>`).join("")}</div>`;
+  document.querySelectorAll("#collocBody .opt").forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===it.a;
+    document.querySelectorAll("#collocBody .opt").forEach(x=>{x.disabled=true; if(x.textContent===it.a) x.classList.add("right");});
+    if(!ok) b.classList.add("wrong");
+    if(ok){cScore++;beep(760);} else beep(220,.25);
+    $("blank").textContent=it.a;
+    setTimeout(()=>{ci++;showColloc();},1400);
+  });
+}
+startColloc();
+</script>
+</body>
+</html>
