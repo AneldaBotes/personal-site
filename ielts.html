@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IELTS Materials – Anelda Botes</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.bands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 4px}
+.bands button.pill{cursor:pointer;font:inherit}
+.bands button.pill[aria-selected="true"]{outline:2px solid currentColor;outline-offset:3px;font-weight:600}
+.band-panel[hidden]{display:none}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.topic{display:block;padding:18px;border-radius:16px;border:1px solid rgba(127,127,127,.25);text-decoration:none;color:inherit;transition:transform .15s}
+.topic:hover{transform:translateY(-3px)}
+.topic h3{font:600 21px "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+.topic p{margin:0;font-size:14px;opacity:.75}
+.topic .skill{display:inline-block;margin-top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.soon{text-align:center;opacity:.6;font-style:italic;margin:18px 0 4px}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i></div>
+<nav aria-label="Main">
+<a class="pill" href="index.html">← Home</a><a class="pill" href="materials.html">Teaching materials</a>
+</nav>
+<main>
+<header>
+<h1>IELTS</h1>
+<p class="role">Speaking · Writing · Reading · Listening</p>
+<p class="loc">Interactive practice and classroom materials, organised by band</p>
+</header>
+
+<section class="panel">
+<h2>Choose a band</h2>
+<div class="bands" role="tablist">
+<button class="pill" role="tab" data-band="4" aria-selected="false"><span>Band 4</span></button>
+<button class="pill" role="tab" data-band="5" aria-selected="true"><span>Band 5</span></button>
+<button class="pill" role="tab" data-band="6" aria-selected="false"><span>Band 6</span></button>
+<button class="pill" role="tab" data-band="7" aria-selected="false"><span>Band 7+</span></button>
+</div>
+
+<div class="band-panel" data-panel="4" hidden>
+<p class="soon">Band 4 materials coming soon.</p>
+</div>
+
+<div class="band-panel" data-panel="5">
+<div class="topics">
+<a class="topic" href="ielts-band5-tech-media.html">
+<h3>Technology &amp; Media</h3>
+<p>Question spinner, Part 2 cue cards with timers, vocabulary flashcards and quiz.</p>
+<span class="skill">Speaking · Parts 1, 2 &amp; 3</span>
+</a>
+</div>
+</div>
+
+<div class="band-panel" data-panel="6" hidden>
+<p class="soon">Band 6 materials coming soon.</p>
+</div>
+
+<div class="band-panel" data-panel="7" hidden>
+<p class="soon">Band 7+ materials coming soon.</p>
+</div>
+</section>
+</main>
+
+<script>
+const tabs=document.querySelectorAll('[data-band]');
+function show(b){
+  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.band===b));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b);
+  history.replaceState(null,'','#band'+b);
+}
+tabs.forEach(t=>t.onclick=()=>show(t.dataset.band));
+const m=location.hash.match(/band(\d)/); if(m) show(m[1]);
+</script>
+</body>
+</html>

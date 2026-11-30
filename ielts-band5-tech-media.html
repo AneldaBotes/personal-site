@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology &amp; Media · IELTS Speaking Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16213a; --ink-soft:#4a5571; --paper:#f6f3ee; --card:#ffffff;
+    --coral:#ef6a4c; --coral-soft:#fde4dc; --teal:#1f8a83; --teal-soft:#d6efec;
+    --gold:#e7a83a; --line:#e3ddd3; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  header{padding:28px 20px 10px;text-align:center}
+  .back{display:inline-block;margin-bottom:14px;color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.9rem}
+  .back:hover{color:var(--coral)}
+  header .eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:700}
+  header h1{font-family:Fraunces,Georgia,serif;font-size:clamp(1.8rem,4vw,2.8rem);margin:.2em 0 .1em}
+  header p{margin:0;color:var(--ink-soft)}
+  nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:18px 12px}
+  nav button{border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 1rem Inter,sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer;transition:.15s}
+  nav button.active,nav button:hover{background:var(--ink);color:#fff}
+  main{max-width:900px;margin:0 auto;padding:0 16px 60px}
+  section{display:none}
+  section.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 6px 24px rgba(22,33,58,.06)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .chip{border:2px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;font:600 .95rem Inter,sans-serif;cursor:pointer;color:var(--ink)}
+  .chip.on{border-color:var(--coral);background:var(--coral-soft);color:#a8381f}
+  .btn{border:none;background:var(--coral);color:#fff;font:700 1.05rem Inter,sans-serif;padding:14px 28px;border-radius:14px;cursor:pointer;transition:transform .1s,background .15s}
+  .btn:hover{background:#d9553a}.btn:active{transform:scale(.97)}
+  .btn.secondary{background:var(--teal)}.btn.secondary:hover{background:#18706a}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .tag.p1{background:var(--teal-soft);color:var(--teal)}
+  .tag.p3{background:var(--coral-soft);color:#a8381f}
+
+  /* Spinner */
+  .question-stage{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 10px;margin:18px 0;border-radius:var(--radius);background:linear-gradient(135deg,#fff 0%,#fbf7f1 100%);border:2px dashed var(--line)}
+  .question-text{font-family:Fraunces,Georgia,serif;font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:600;margin:10px 0 0;line-height:1.25}
+  .question-stage.spinning .question-text{color:var(--ink-soft);filter:blur(.6px)}
+  .helper{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+  .helper div{background:var(--paper);border-radius:12px;padding:12px;font-size:.92rem}
+  .helper b{display:block;color:var(--coral);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+  .timer-wrap{display:flex;align-items:center;gap:18px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .ring{position:relative;width:110px;height:110px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 1.8rem Fraunces,serif}
+  .ring .lbl{position:absolute;bottom:18px;width:100%;text-align:center;font-size:.7rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em}
+
+  /* Cue card */
+  .cue{background:#fffdf8;border:2px solid var(--ink);border-radius:14px;padding:22px 26px;margin:18px 0;box-shadow:6px 6px 0 var(--gold)}
+  .cue h3{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:0 0 10px}
+  .cue p{margin:0 0 6px;font-weight:600}
+  .cue ul{margin:0 0 0 1.2em;padding:0}
+  .cue li{margin:4px 0}
+  .phase{font-weight:700;font-size:1.05rem;text-align:center;margin-top:6px}
+  textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:12px;padding:12px;font:1rem Inter,sans-serif;resize:vertical;margin-top:12px;background:#fff}
+  textarea:focus{outline:none;border-color:var(--teal)}
+  .tips{margin-top:16px;background:var(--teal-soft);border-radius:12px;padding:14px 18px;font-size:.92rem}
+  .tips b{color:var(--teal)}
+
+  /* Flashcards */
+  .flash{perspective:1000px;width:100%;max-width:460px;height:260px;margin:20px auto;cursor:pointer}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .front{background:var(--ink);color:#fff}
+  .front .word{font:800 clamp(1.8rem,5vw,2.6rem) Fraunces,serif}
+  .front small{opacity:.6;margin-top:12px}
+  .back{background:#fff;border:2px solid var(--ink);transform:rotateY(180deg)}
+  .back .def{font-size:1.2rem;font-weight:600}
+  .back .ex{margin-top:12px;color:var(--ink-soft);font-style:italic}
+  .count{text-align:center;color:var(--ink-soft);font-weight:600}
+
+  /* Quiz */
+  .quiz-q{font-family:Fraunces,Georgia,serif;font-size:clamp(1.25rem,3vw,1.7rem);text-align:center;margin:18px 0}
+  .blank{display:inline-block;min-width:110px;border-bottom:3px solid var(--coral)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .opt{border:2px solid var(--line);background:#fff;padding:14px;border-radius:12px;font:600 1.05rem Inter,sans-serif;cursor:pointer;color:var(--ink);transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--ink)}
+  .opt.right{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+  .opt.wrong{background:var(--coral-soft);border-color:var(--coral);color:#a8381f}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+  .bar span{display:block;height:100%;background:var(--teal);transition:width .3s}
+  .result{text-align:center;padding:20px}
+  .result .big{font:800 3rem Fraunces,serif;color:var(--coral)}
+  .sub-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+  footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:20px}
+  @media (max-width:520px){.panel{padding:18px}.btn{padding:12px 20px}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="ielts.html">← IELTS materials</a>
+  <div class="eyebrow">IELTS Speaking · Band 5</div>
+  <h1>Technology &amp; Media</h1>
+  <p>Practise all three parts of the Speaking test</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="spinner">🎡 Question Spinner</button>
+  <button data-tab="cue">🗂️ Cue Cards</button>
+  <button data-tab="vocab">📚 Vocabulary</button>
+</nav>
+
+<main>
+
+  <!-- QUESTION SPINNER -->
+  <section id="spinner" class="active">
+    <div class="panel">
+      <div class="row">
+        <button class="chip on" data-mode="p1">Part 1</button>
+        <button class="chip" data-mode="p3">Part 3</button>
+        <button class="chip" data-mode="mix">Mixed</button>
+      </div>
+
+      <div class="question-stage" id="stage">
+        <span class="tag p1" id="qTag">Part 1</span>
+        <p class="question-text" id="qText">Press <em>Spin</em> to get a question!</p>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="spinBtn">Spin</button>
+        <button class="btn secondary" id="startTimer" disabled>Start timer</button>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="ring">
+          <svg width="110" height="110">
+            <circle cx="55" cy="55" r="48" stroke="#e3ddd3" stroke-width="9" fill="none"/>
+            <circle id="ringArc" cx="55" cy="55" r="48" stroke="#1f8a83" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="0"/>
+          </svg>
+          <div class="num" id="ringNum">30</div>
+          <div class="lbl">seconds</div>
+        </div>
+      </div>
+
+      <div class="helper" id="helper"></div>
+    </div>
+  </section>
+
+  <!-- CUE CARDS -->
+  <section id="cue">
+    <div class="panel">
+      <div class="row">
+        <button class="btn" id="newCue">New cue card</button>
+        <button class="btn secondary" id="cueStart">Start 1-minute prep</button>
+        <button class="btn ghost" id="cueReset">Reset</button>
+      </div>
+
+      <div class="cue" id="cueCard"></div>
+
+      <div class="timer-wrap">
+        <div class="ring">
+          <svg width="110" height="110">
+            <circle cx="55" cy="55" r="48" stroke="#e3ddd3" stroke-width="9" fill="none"/>
+            <circle id="cueArc" cx="55" cy="55" r="48" stroke="#e7a83a" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="0"/>
+          </svg>
+          <div class="num" id="cueNum">1:00</div>
+          <div class="lbl" id="cueLbl">prep</div>
+        </div>
+      </div>
+      <div class="phase" id="cuePhase">Read the card, then start your preparation time.</div>
+
+      <textarea id="notes" placeholder="Your notes (key words only — not full sentences!)"></textarea>
+
+      <div class="tips">
+        <b>Band 5 → 6 tips:</b> Talk about every bullet point. Use linking words like
+        <em>first of all, also, after that, the main reason is, overall</em>.
+        Give a small story or example. Keep talking for the full 2 minutes!
+      </div>
+    </div>
+  </section>
+
+  <!-- VOCAB -->
+  <section id="vocab">
+    <div class="panel">
+      <div class="sub-tabs row">
+        <button class="chip on" data-vmode="flash">Flashcards</button>
+        <button class="chip" data-vmode="quiz">Quiz</button>
+      </div>
+
+      <div id="flashView">
+        <div class="flash" id="flash">
+          <div class="flash-inner">
+            <div class="face front"><div class="word" id="fWord"></div><small>Tap to see the meaning</small></div>
+            <div class="face back"><div class="def" id="fDef"></div><div class="ex" id="fEx"></div></div>
+          </div>
+        </div>
+        <p class="count" id="fCount"></p>
+        <div class="row">
+          <button class="btn ghost" id="fPrev">← Back</button>
+          <button class="btn ghost" id="fShuffle">Shuffle</button>
+          <button class="btn" id="fNext">Next →</button>
+        </div>
+      </div>
+
+      <div id="quizView" style="display:none">
+        <div id="quizBody"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Technology &amp; Media · IELTS Speaking practice</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const part1 = [
+  "Do you use your phone a lot? Why?",
+  "What apps do you use every day?",
+  "Do you prefer reading the news online or in a newspaper?",
+  "How often do you watch TV?",
+  "What kind of videos do you like watching online?",
+  "Do you use social media? Which one do you use most?",
+  "Did you use computers when you were a child?",
+  "Is there any technology you would like to buy?",
+  "Do you prefer texting or calling people? Why?",
+  "How do you usually listen to music?",
+  "Do you take many photos with your phone?",
+  "Would you like to work in technology in the future?"
+];
+const part3 = [
+  "Should children have their own smartphones? Why or why not?",
+  "How has technology changed the way people communicate?",
+  "Do you think people spend too much time on social media?",
+  "Why do some people believe fake news?",
+  "Is it better to get news from TV, newspapers or the internet?",
+  "How will technology change schools in the future?",
+  "Why do some older people find technology difficult?",
+  "What are the dangers of sharing personal information online?",
+  "Do you think AI will replace some jobs? Which ones?",
+  "Has the internet made people more sociable or less sociable?"
+];
+const helpers = {
+  p1: [
+    ["Answer","Yes, I do. / Not really."],
+    ["Reason","because… / The main reason is…"],
+    ["Example","For example, yesterday I…"],
+    ["Starter","To be honest… / I'd say…"]
+  ],
+  p3: [
+    ["Opinion","I think… / In my opinion…"],
+    ["Because","This is because…"],
+    ["Example","For example, in Vietnam…"],
+    ["Contrast","However, some people think…"]
+  ]
+};
+const cueCards = [
+  {t:"Describe a piece of technology you use every day.", b:["what it is","when you got it","how you use it"], e:"and explain why it is important to you."},
+  {t:"Describe an app or website you like.", b:["what it is","how you found it","what you use it for"], e:"and explain why you like it."},
+  {t:"Describe a TV programme or online video you enjoyed.", b:["what it was","where you watched it","what happened in it"], e:"and explain why you enjoyed it."},
+  {t:"Describe a time technology helped you.", b:["when it happened","what technology you used","what the problem was"], e:"and explain how you felt."},
+  {t:"Describe a time you had a problem with technology.", b:["what the technology was","what went wrong","what you did"], e:"and explain how you felt about it."},
+  {t:"Describe a person you follow on social media.", b:["who this person is","how you found them","what they post"], e:"and explain why you follow them."}
+];
+const vocab = [
+  {w:"addictive", d:"makes you want to keep using it", s:"I can't stop playing this game. It's really ___.", a:"addictive"},
+  {w:"convenient", d:"easy to use and saves time", s:"Online shopping is very ___ because I don't have to leave my home.", a:"convenient"},
+  {w:"time-consuming", d:"takes a lot of time", s:"Editing videos is ___. It takes me hours.", a:"time-consuming"},
+  {w:"keep in touch", d:"stay in contact with people", s:"I use Zalo to ___ with my friends in other cities.", a:"keep in touch"},
+  {w:"scroll", d:"move up or down a screen with your finger", s:"Before bed, I often ___ through TikTok for an hour.", a:"scroll"},
+  {w:"go viral", d:"spread very quickly online", s:"Her funny video ___ and got two million views.", a:"went viral"},
+  {w:"fake news", d:"false stories that look real", s:"Many people share ___ on Facebook without checking it.", a:"fake news"},
+  {w:"stream", d:"watch or listen online without downloading", s:"I ___ films on Netflix every weekend.", a:"stream"},
+  {w:"download", d:"save something from the internet onto your device", s:"You can ___ the app for free.", a:"download"},
+  {w:"post", d:"put a photo or message online", s:"She ___ a photo of her lunch on Instagram.", a:"posted"},
+  {w:"influencer", d:"a person with many followers who affects what people buy or do", s:"That ___ has five million followers.", a:"influencer"},
+  {w:"screen time", d:"the time you spend looking at screens", s:"Parents should limit their children's ___.", a:"screen time"},
+  {w:"user-friendly", d:"easy for anyone to use", s:"This app is very ___. Even my grandmother can use it.", a:"user-friendly"},
+  {w:"out of date", d:"old and not modern any more", s:"My laptop is ten years old, so it's quite ___.", a:"out of date"},
+  {w:"privacy", d:"keeping your personal information secret", s:"I don't share my address online because I worry about my ___.", a:"privacy"},
+  {w:"subscribe", d:"sign up to get new content regularly", s:"___ to my channel for new videos every week!", a:"Subscribe"}
+];
+vocab.forEach(v => v.ex = v.s.replace("___", v.a));
+
+/* ---------- HELPERS ---------- */
+const $ = id => document.getElementById(id);
+const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const CIRC = 301.6;
+function beep(freq=880, dur=.25){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.frequency.value=freq; o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(.2,ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);
+    o.start(); o.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+const fmt = s => s>=60 ? `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}` : String(s);
+
+/* ---------- TABS ---------- */
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); $(b.dataset.tab).classList.add("active");
+});
+
+/* ---------- SPINNER ---------- */
+let mode="p1", current=null, spinTimer=null, qTimer=null, decks={p1:[],p3:[]};
+function draw(part){
+  if(!decks[part].length) decks[part]=shuffle(part==="p1"?part1:part3);
+  return decks[part].pop();
+}
+function renderHelper(part){
+  $("helper").innerHTML = helpers[part].map(([k,v])=>`<div><b>${k}</b>${v}</div>`).join("");
+}
+function setRing(arc,num,left,total,label){
+  $(arc).style.strokeDashoffset = CIRC*(1-left/total);
+  $(num).textContent = label;
+}
+function resetQTimer(){
+  clearInterval(qTimer); qTimer=null;
+  const total = current && current.part==="p3" ? 60 : 30;
+  setRing("ringArc","ringNum",total,total,fmt(total));
+  $("startTimer").textContent="Start timer";
+}
+document.querySelectorAll("[data-mode]").forEach(c => c.onclick = () => {
+  document.querySelectorAll("[data-mode]").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); mode=c.dataset.mode;
+});
+$("spinBtn").onclick = () => {
+  if(spinTimer) return;
+  resetQTimer();
+  const part = mode==="mix" ? (Math.random()<.5?"p1":"p3") : mode;
+  const pool = part==="p1"?part1:part3;
+  const stage=$("stage"); stage.classList.add("spinning");
+  $("spinBtn").disabled=true; $("startTimer").disabled=true;
+  let ticks=0, delay=50;
+  const step = () => {
+    $("qText").textContent = pool[Math.floor(Math.random()*pool.length)];
+    beep(300+ticks*15,.04);
+    ticks++;
+    if(ticks<18){ delay*=1.12; spinTimer=setTimeout(step,delay); }
+    else{
+      current={part,q:draw(part)};
+      $("qText").textContent=current.q;
+      $("qTag").textContent = part==="p1"?"Part 1":"Part 3";
+      $("qTag").className = "tag "+part;
+      stage.classList.remove("spinning");
+      renderHelper(part); resetQTimer();
+      $("spinBtn").disabled=false; $("startTimer").disabled=false;
+      spinTimer=null; beep(660,.15);
+    }
+  };
+  step();
+};
+$("startTimer").onclick = () => {
+  if(qTimer){ resetQTimer(); return; }
+  const total = current.part==="p3"?60:30; let left=total;
+  $("startTimer").textContent="Stop";
+  qTimer=setInterval(()=>{
+    left--; setRing("ringArc","ringNum",left,total,fmt(left));
+    if(left<=0){ clearInterval(qTimer); qTimer=null; beep(880,.5); $("startTimer").textContent="Start timer"; }
+  },1000);
+};
+renderHelper("p1");
+
+/* ---------- CUE CARDS ---------- */
+let cueDeck=[], cueTimer=null, cuePhase="idle";
+function newCue(){
+  if(!cueDeck.length) cueDeck=shuffle(cueCards);
+  const c=cueDeck.pop();
+  $("cueCard").innerHTML = `<h3>${c.t}</h3><p>You should say:</p><ul>${c.b.map(x=>`<li>${x}</li>`).join("")}<li>${c.e}</li></ul>`;
+  resetCue(); $("notes").value="";
+}
+function resetCue(){
+  clearInterval(cueTimer); cueTimer=null; cuePhase="idle";
+  $("cueArc").style.stroke="#e7a83a";
+  setRing("cueArc","cueNum",60,60,"1:00"); $("cueLbl").textContent="prep";
+  $("cuePhase").textContent="Read the card, then start your preparation time.";
+  $("cueStart").textContent="Start 1-minute prep"; $("cueStart").disabled=false;
+}
+function runCue(total,label,onEnd){
+  let left=total; $("cueLbl").textContent=label;
+  setRing("cueArc","cueNum",left,total,fmt(left));
+  cueTimer=setInterval(()=>{
+    left--; setRing("cueArc","cueNum",left,total,fmt(left));
+    if(left<=0){ clearInterval(cueTimer); cueTimer=null; onEnd(); }
+  },1000);
+}
+$("cueStart").onclick = () => {
+  if(cuePhase==="idle"){
+    cuePhase="prep"; $("cueStart").disabled=true;
+    $("cuePhase").textContent="✏️ Make notes now. Key words only!";
+    runCue(60,"prep",()=>{
+      beep(660,.4); cuePhase="ready";
+      $("cuePhase").textContent="Time's up! Ready to speak for 2 minutes?";
+      $("cueStart").textContent="Start speaking (2 min)"; $("cueStart").disabled=false;
+    });
+  } else if(cuePhase==="ready"){
+    cuePhase="speak"; $("cueStart").disabled=true; $("cueArc").style.stroke="#ef6a4c";
+    $("cuePhase").textContent="🎤 Speak now. Cover every bullet point!";
+    runCue(120,"speaking",()=>{
+      beep(880,.6); cuePhase="done";
+      $("cuePhase").textContent="✅ Well done! Did you talk about every point?";
+      $("cueStart").textContent="Done";
+    });
+  }
+};
+$("newCue").onclick=newCue; $("cueReset").onclick=resetCue;
+newCue();
+
+/* ---------- FLASHCARDS ---------- */
+let fDeck=[...vocab], fi=0;
+function showFlash(){
+  const v=fDeck[fi]; $("flash").classList.remove("flipped");
+  setTimeout(()=>{ $("fWord").textContent=v.w; $("fDef").textContent=v.d; $("fEx").textContent=`"${v.ex}"`; },150);
+  $("fCount").textContent=`${fi+1} / ${fDeck.length}`;
+}
+$("flash").onclick=()=>$("flash").classList.toggle("flipped");
+$("fNext").onclick=()=>{fi=(fi+1)%fDeck.length;showFlash();};
+$("fPrev").onclick=()=>{fi=(fi-1+fDeck.length)%fDeck.length;showFlash();};
+$("fShuffle").onclick=()=>{fDeck=shuffle(vocab);fi=0;showFlash();};
+showFlash();
+
+/* ---------- QUIZ ---------- */
+let qDeck=[], qi=0, score=0;
+function startQuiz(){ qDeck=shuffle(vocab).slice(0,10); qi=0; score=0; showQ(); }
+function showQ(){
+  if(qi>=qDeck.length){
+    const msg = score>=9?"Excellent! 🌟":score>=7?"Great job! 👏":score>=5?"Good try! Keep practising.":"Review the flashcards and try again!";
+    $("quizBody").innerHTML=`<div class="result"><div class="big">${score} / ${qDeck.length}</div><p>${msg}</p><button class="btn" id="again">Play again</button></div>`;
+    $("again").onclick=startQuiz; return;
+  }
+  const item=qDeck[qi];
+  const others=shuffle(vocab.filter(v=>v!==item)).slice(0,3).map(v=>v.a);
+  const opts=shuffle([item.a,...others]);
+  $("quizBody").innerHTML=`
+    <div class="bar"><span style="width:${qi/qDeck.length*100}%"></span></div>
+    <p class="count">Question ${qi+1} of ${qDeck.length} · Score: ${score}</p>
+    <p class="quiz-q">${item.s.replace("___",'<span class="blank">&nbsp;</span>')}</p>
+    <div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join("")}</div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.textContent===item.a;
+    document.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(x.textContent===item.a) x.classList.add("right"); });
+    if(!ok) b.classList.add("wrong");
+    if(ok){score++; beep(760,.15);} else beep(220,.25);
+    document.querySelector(".blank").textContent=item.a;
+    setTimeout(()=>{qi++;showQ();},1300);
+  });
+}
+document.querySelectorAll("[data-vmode]").forEach(c=>c.onclick=()=>{
+  document.querySelectorAll("[data-vmode]").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on");
+  const quiz=c.dataset.vmode==="quiz";
+  $("flashView").style.display=quiz?"none":"block";
+  $("quizView").style.display=quiz?"block":"none";
+  if(quiz) startQuiz();
+});
+</script>
+</body>
+</html>
