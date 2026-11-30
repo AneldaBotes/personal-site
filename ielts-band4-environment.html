@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environmental Issues · IELTS Speaking Lab (Band 4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#143D36; --ink-soft:#4F625A; --paper:#F5F7F0; --card:#FCFDF9;
+    --sun:#F6C945; --sun-soft:#FDF1C9; --green:#1F7A55; --mint:#DDF1E4; --mint-line:#B9E0C6;
+    --sky:#5AB0E8; --sky-soft:#DCEEFB; --line:#DDE6DC;
+    --good:#1F7A55; --good-soft:#D6F0E0; --bad:#B4462C; --bad-soft:#F9DED6;
+    --radius:24px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  header{background:var(--ink);color:var(--paper);padding:26px 20px 40px;text-align:center;position:relative;overflow:hidden}
+  header .blob{position:absolute;border-radius:28px}
+  header .b1{width:120px;height:120px;background:var(--sun);right:6%;top:18px;transform:rotate(-10deg)}
+  header .b2{width:80px;height:80px;background:var(--sky);right:14%;bottom:-20px;transform:rotate(12deg)}
+  header .b3{width:70px;height:70px;background:#9EE0BD;left:5%;top:30px;transform:rotate(8deg)}
+  header>*:not(.blob){position:relative;z-index:1}
+  .backlink{display:inline-block;margin-bottom:10px;color:#CFE3DA;text-decoration:none;font-weight:700;font-size:.9rem}
+  .backlink:hover{color:var(--sun)}
+  .eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);font-weight:800}
+  h1{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);margin:.1em 0 .05em}
+  header p{margin:0;color:#CFE3DA}
+  nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px 18px;margin-top:-22px;position:relative;z-index:2}
+  nav button{border:3px solid var(--ink);background:var(--paper);color:var(--ink);font:600 1rem Fredoka,sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.15s}
+  nav button.active,nav button:hover{background:var(--sun);border-color:var(--ink)}
+  main{max-width:920px;margin:0 auto;padding:0 16px 60px}
+  section{display:none}
+  section.active{display:block;animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+  .panel{background:#fff;border:3px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 10px 0 var(--line)}
+  .intro{color:var(--ink-soft);margin:0 0 16px;text-align:center;font-weight:600}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}
+  .btn{border:3px solid var(--ink);background:var(--ink);color:#fff;font:600 1.05rem Fredoka,sans-serif;padding:11px 24px;border-radius:16px;cursor:pointer;transition:transform .1s}
+  .btn:active{transform:translateY(2px)}
+  .btn.sun{background:var(--sun);color:var(--ink)}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+  .chip{border:3px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;font:600 .95rem Fredoka,sans-serif;color:var(--ink);cursor:pointer}
+  .chip.on{background:var(--mint);border-color:var(--green)}
+  .meta{text-align:center;color:var(--ink-soft);font-weight:700;font-size:.92rem}
+  .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+  .bar span{display:block;height:100%;background:var(--green);transition:width .3s}
+  .result{text-align:center;padding:16px}
+  .result .big{font:700 3.2rem Fredoka,sans-serif;color:var(--green)}
+
+  /* Flashcards */
+  .flash{perspective:1000px;width:100%;max-width:480px;height:280px;margin:10px auto 14px;cursor:pointer}
+  .flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .face.front{background:var(--ink);color:#fff;border:4px solid var(--ink)}
+  .face.front .em{font-size:3rem;line-height:1}
+  .face.front .word{font:700 clamp(2rem,6vw,2.8rem) Fredoka,sans-serif;margin-top:8px}
+  .face.front .cat{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sun);font-weight:800;margin-top:6px}
+  .face.front small{opacity:.6;margin-top:10px}
+  .face.rear{background:var(--sun-soft);border:4px solid var(--sun);transform:rotateY(180deg)}
+  .face.rear .def{font:600 1.35rem Fredoka,sans-serif}
+  .face.rear .ex{margin-top:12px;color:var(--green);font-style:italic;font-weight:700}
+
+  /* Match */
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .col h3{font:600 1rem Fredoka,sans-serif;margin:0;text-align:center;color:var(--ink-soft)}
+  .tile{border:3px solid var(--line);background:var(--card);padding:14px;border-radius:16px;font:600 1.1rem Fredoka,sans-serif;color:var(--ink);cursor:pointer;transition:.15s;text-align:center}
+  .tile:hover{border-color:var(--ink)}
+  .tile.sel{background:var(--sun-soft);border-color:var(--sun);transform:scale(1.02)}
+  .tile.done{background:var(--good-soft);border-color:var(--good);color:var(--good);cursor:default}
+  .tile.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .made{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .made span{background:var(--mint);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.9rem}
+
+  /* Swap */
+  .weak{text-align:center;font-size:1.05rem;color:var(--bad);text-decoration:line-through;margin:6px 0 0}
+  .q{font:600 clamp(1.3rem,3.2vw,1.8rem) Fredoka,sans-serif;text-align:center;margin:10px 0 20px;line-height:1.3}
+  .blank{display:inline-block;min-width:120px;border-bottom:4px solid var(--sun)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+  .opt{border:3px solid var(--line);background:var(--card);padding:14px;border-radius:16px;font:600 1.05rem Fredoka,sans-serif;cursor:pointer;color:var(--ink)}
+  .opt:hover:not(:disabled){border-color:var(--ink)}
+  .opt.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+
+  /* Speak */
+  .cue{background:var(--card);border:4px solid var(--ink);border-radius:24px;padding:20px 26px;box-shadow:8px 8px 0 var(--sun);margin:4px 0 18px}
+  .cue h3{font:600 1.4rem Fredoka,sans-serif;margin:0 0 6px}
+  .cue p{margin:0 0 4px;font-weight:800}
+  .cue ul{margin:0 0 0 1.2em;padding:0}
+  .cdir{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+  .cdir div{background:var(--mint);border-radius:16px;padding:10px 12px;font-size:.9rem}
+  .cdir b{display:block;font:700 1.5rem Fredoka,sans-serif;color:var(--green);line-height:1}
+  .timer{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}
+  .ring{position:relative;width:110px;height:110px}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.7rem Fredoka,sans-serif}
+  .ring .lbl{position:absolute;bottom:20px;width:100%;text-align:center;font-size:.7rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+  .phase{text-align:center;font-weight:800}
+  .bank h3{font:600 1.1rem Fredoka,sans-serif;text-align:center;margin:18px 0 6px}
+  .bank .chip{font-size:.9rem}
+  .count{text-align:center;font:600 1.2rem Fredoka,sans-serif;color:var(--green);margin-top:10px}
+  footer{text-align:center;color:var(--ink-soft);font-size:.85rem;padding:20px}
+  @media(max-width:560px){.panel{padding:18px}.cdir{grid-template-columns:1fr 1fr}.tile{font-size:.98rem;padding:12px 8px}}
+
+  /* Good or bad */
+  .sort-word{font:700 clamp(1.6rem,4vw,2.3rem) Fredoka,sans-serif;text-align:center;margin:10px 0 4px}
+  .sort-em{font-size:3.2rem;text-align:center;line-height:1}
+  .sort-btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .sort-btns button{border:4px solid var(--line);border-radius:20px;padding:20px 10px;font:700 1.3rem Fredoka,sans-serif;cursor:pointer;background:#fff;color:var(--ink)}
+  .sort-btns .g:hover:not(:disabled){border-color:var(--green);background:var(--mint)}
+  .sort-btns .b:hover:not(:disabled){border-color:#C25A34;background:#FBE3D8}
+  .sort-btns button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+  .sort-btns button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .why{margin-top:14px;text-align:center;font-weight:700;color:var(--ink-soft);min-height:1.5em}
+  /* Builder */
+  .builder-q{background:var(--ink);color:var(--paper);border-radius:18px;padding:16px 20px;font:600 1.25rem Fredoka,sans-serif;text-align:center;margin-bottom:16px}
+  .slots{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+  .slot{display:flex;gap:12px;align-items:stretch;min-height:56px}
+  .slot .lab{flex:none;width:76px;border-radius:16px;background:var(--sun);color:var(--ink);font:700 1.5rem Fredoka,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .slot .lab small{font:800 .6rem Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+  .slot .fill{flex:1;border:3px dashed var(--line);border-radius:16px;padding:10px 14px;color:var(--ink-soft);display:flex;align-items:center;cursor:pointer;background:var(--card);font-weight:600}
+  .slot .fill.filled{border-style:solid;border-color:var(--mint-line);color:var(--ink);background:#fff}
+  .slot .fill.ok{border-color:var(--good);background:var(--good-soft)}
+  .slot .fill.no{border-color:var(--bad);background:var(--bad-soft)}
+  .pool{display:flex;flex-direction:column;gap:8px}
+  .piece{text-align:left;border:3px solid var(--line);background:var(--sun-soft);padding:12px 14px;border-radius:16px;font:600 1rem Nunito,sans-serif;color:var(--ink);cursor:pointer}
+  .piece:hover{border-color:var(--sun)}
+  .hint{text-align:center;color:var(--ink-soft);margin:10px 0 0;font-weight:700}
+  /* Speak extras */
+  .stage{border:3px dashed var(--line);border-radius:24px;padding:20px;text-align:center;margin:16px 0;background:var(--card)}
+  .stage .q{margin:6px 0 0}
+  .checks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .check{display:flex;align-items:center;justify-content:center;gap:8px;border:3px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;font:600 1rem Fredoka,sans-serif;user-select:none;background:#fff}
+  .check input{width:18px;height:18px;accent-color:var(--green)}
+  .check.on{border-color:var(--green);background:var(--mint)}
+  .phr{display:none;margin-top:12px;background:var(--sun-soft);border-radius:18px;padding:12px 16px;font-size:.95rem}
+  .phr.show{display:block}
+  .phr p{margin:4px 0}
+  @media(max-width:560px){.checks{grid-template-columns:1fr 1fr}.slot .lab{width:62px}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <a class="backlink" href="ielts.html">← IELTS materials</a>
+  <div class="eyebrow">IELTS Speaking · Band 4</div>
+  <h1>Environmental Issues</h1>
+  <p>Learn planet words and give clear opinions with O.R.E.O.</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="flash">📇 Flashcards</button>
+  <button data-tab="sort">🌍 Good or Bad?</button>
+  <button data-tab="build">🍪 O.R.E.O. Builder</button>
+  <button data-tab="speak">🎤 Speak</button>
+</nav>
+
+<main>
+  <section id="flash" class="active">
+    <div class="panel">
+      <p class="intro">Tap the card to see the meaning. Choose a group or study them all.</p>
+      <div class="chips" id="cats"></div>
+      <div class="flash" id="card">
+        <div class="flash-inner">
+          <div class="face front"><div class="em" id="fEm"></div><div class="word" id="fWord"></div><div class="cat" id="fCat"></div><small>Tap to flip</small></div>
+          <div class="face rear"><div class="def" id="fDef"></div><div class="ex" id="fEx"></div></div>
+        </div>
+      </div>
+      <p class="meta" id="fCount"></p>
+      <div class="row">
+        <button class="btn ghost" id="fPrev">← Back</button>
+        <button class="btn ghost" id="fShuf">Shuffle</button>
+        <button class="btn sun" id="fNext">Next →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sort">
+    <div class="panel">
+      <p class="intro">Is it good or bad for the planet? Choose quickly!</p>
+      <div id="sortBody"></div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="panel">
+      <p class="intro">Put the sentences in O.R.E.O. order. Tap a sentence to place it, tap a slot to take it back.</p>
+      <div id="buildBody"></div>
+    </div>
+  </section>
+
+  <section id="speak">
+    <div class="panel">
+      <p class="intro">Get a Part 3 question. Think for a moment, then answer with O.R.E.O. for 45 seconds.</p>
+      <div class="row">
+        <button class="btn sun" id="newQ">New question</button>
+        <button class="btn" id="tGo" disabled>Start 45 seconds</button>
+        <button class="btn ghost" id="phBtn">Phrases</button>
+      </div>
+      <div class="stage"><p class="q" id="tQ">Press <em>New question</em> to begin.</p></div>
+      <div class="timer">
+        <div class="ring">
+          <svg width="110" height="110"><circle cx="55" cy="55" r="47" stroke="#DDE6DC" stroke-width="10" fill="none"/><circle id="tArc" cx="55" cy="55" r="47" stroke="#1F7A55" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="295.3" stroke-dashoffset="0"/></svg>
+          <div class="num" id="tNum">45</div><div class="lbl">seconds</div>
+        </div>
+      </div>
+      <div class="checks" id="checks"></div>
+      <div class="phr" id="phr">
+        <p><b>O</b> Personally, I think … · In my opinion, … · I believe …</p>
+        <p><b>R</b> The main reason is that … · This is because …</p>
+        <p><b>E</b> For example, … · In my city, … · Like in my family, …</p>
+        <p><b>O</b> So, I really believe … · That’s why I think …</p>
+      </div>
+      <div class="bank">
+        <h3>Tap the new words you used ✨</h3>
+        <div class="chips" id="bank"></div>
+        <p class="count" id="bankCount">0 new words used</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Environmental Issues · IELTS Speaking practice</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const words = [
+  {w:"burning fossil fuels", c:"Problems", e:"🏭", d:"using coal, oil and gas for energy", x:"Burning fossil fuels makes the air dirty."},
+  {w:"cutting down forests", c:"Problems", e:"🪓", d:"removing lots of trees", x:"Cutting down forests destroys animals’ homes."},
+  {w:"throwing rubbish in public places", c:"Problems", e:"🗑️", d:"dropping litter on streets, beaches and parks", x:"Throwing rubbish in public places makes the city dirty."},
+  {w:"wasting clean water", c:"Problems", e:"🚿", d:"using more water than we need", x:"Long showers are a way of wasting clean water."},
+  {w:"air pollution", c:"Problems", e:"🌫️", d:"dirty air from cars and factories", x:"Air pollution is bad in big cities."},
+  {w:"plastic waste", c:"Problems", e:"🥤", d:"bags, bottles and straws we throw away", x:"The beach was full of plastic waste."},
+  {w:"recycling household waste", c:"Solutions", e:"♻️", d:"sorting paper, plastic and glass at home", x:"My family is recycling household waste now."},
+  {w:"using renewable energy", c:"Solutions", e:"☀️", d:"power from the sun, wind and water", x:"Using renewable energy is cleaner."},
+  {w:"taking public transport", c:"Solutions", e:"🚌", d:"going by bus or metro, not by car", x:"I am taking public transport to work."},
+  {w:"planting more trees", c:"Solutions", e:"🌱", d:"putting new trees in the ground", x:"Our school is planting more trees."},
+  {w:"bringing reusable bags", c:"Solutions", e:"👜", d:"using the same bag again and again", x:"I bring reusable bags to the market."},
+  {w:"saving energy", c:"Solutions", e:"💡", d:"turning off lights and fans you don’t need", x:"Saving energy also saves money."},
+  {w:"pollute → pollution → polluted", c:"Word families", e:"🏭", d:"make dirty → dirtiness → dirty", x:"The river is polluted."},
+  {w:"recycle → recycling → recycled", c:"Word families", e:"♻️", d:"use again → the process → used again", x:"This bag is made from recycled plastic."},
+  {w:"waste → waste → wasteful", c:"Word families", e:"🚮", d:"use badly → rubbish → using too much", x:"Leaving lights on is wasteful."},
+  {w:"protect → protection → protected", c:"Word families", e:"🛡️", d:"keep safe → keeping safe → kept safe", x:"This forest is protected."},
+  {w:"environment", c:"Key words", e:"🌍", d:"the air, water and land around us", x:"We must protect the environment."},
+  {w:"litter", c:"Key words", e:"🍫", d:"rubbish left on the ground", x:"There is a lot of litter in the park."},
+  {w:"climate change", c:"Key words", e:"🌡️", d:"the Earth slowly getting hotter", x:"Climate change causes stronger storms."},
+  {w:"reusable", c:"Key words", e:"🔁", d:"you can use it many times", x:"I have a reusable water bottle."}
+];
+const sorts = [
+  {t:"taking public transport", e:"🚌", g:true, why:"It means fewer cars and less air pollution."},
+  {t:"burning fossil fuels", e:"🏭", g:false, why:"It makes the air dirty and causes climate change."},
+  {t:"planting more trees", e:"🌱", g:true, why:"Trees clean the air and give animals homes."},
+  {t:"wasting clean water", e:"🚿", g:false, why:"Clean water is limited. We should save it."},
+  {t:"recycling household waste", e:"♻️", g:true, why:"It means less rubbish goes to landfill."},
+  {t:"cutting down forests", e:"🪓", g:false, why:"Animals lose their homes and the air gets worse."},
+  {t:"using renewable energy", e:"☀️", g:true, why:"Sun and wind power don’t pollute the air."},
+  {t:"throwing rubbish in public places", e:"🗑️", g:false, why:"It makes streets, parks and beaches dirty."},
+  {t:"bringing reusable bags", e:"👜", g:true, why:"It means less plastic waste."},
+  {t:"leaving the lights on all day", e:"💡", g:false, why:"It wastes energy and money."},
+  {t:"using plastic straws every day", e:"🥤", g:false, why:"Plastic straws end up in the sea."},
+  {t:"walking or cycling to school", e:"🚲", g:true, why:"No pollution, and it’s healthy too!"}
+];
+const builds = [
+  {q:"Should people take public transport instead of driving?", s:[
+    "Personally, I think people should take public transport more often.",
+    "The main reason is that cars and motorbikes cause a lot of air pollution.",
+    "For example, in my city the air is very polluted in the morning because there are millions of motorbikes.",
+    "That’s why I think taking the bus or the metro is better for the environment."]},
+  {q:"Who should protect the environment: the government or people?", s:[
+    "In my opinion, both the government and people should protect the environment.",
+    "This is because the government can make rules, but people make choices every day.",
+    "For example, the government can build recycling centres and put more bins in parks.",
+    "So, my opinion is that the government should lead, but everyone must help."]},
+  {q:"Why do so many people throw rubbish in public places?", s:[
+    "I believe many people throw rubbish because they don’t think about the environment.",
+    "One reason is that there are not enough rubbish bins in some places.",
+    "Like in my neighbourhood, people leave plastic bags on the street because the nearest bin is far away.",
+    "So, I really believe we need more bins and more education about litter."]},
+  {q:"What can families do to save water?", s:[
+    "Personally, I think families can save a lot of water with small changes.",
+    "This is because we often use more water than we need without noticing.",
+    "Like in my family, we turn off the tap when we brush our teeth and take shorter showers.",
+    "That’s why I think every family can help protect clean water."]}
+];
+const SLOTS=[["O","Opinion"],["R","Reason"],["E","Example"],["O","Opinion"]];
+const questions = [
+  "Why do so many people throw rubbish in public places?",
+  "What can families do to save water and energy?",
+  "Should the government ban plastic bags?",
+  "How can schools teach children to protect the environment?",
+  "Who should do more to protect the environment: people or the government?",
+  "Is it better to take public transport or to drive?",
+  "Why is air pollution a big problem in cities?",
+  "Should people plant more trees in cities? Why?",
+  "Do you think recycling is important? Why?",
+  "Is your city cleaner now than ten years ago?"
+];
+const BANK=["burning fossil fuels","cutting down forests","throwing rubbish","wasting clean water","air pollution","plastic waste","recycling","renewable energy","public transport","planting trees","reusable bags","saving energy","polluted","wasteful","protect","environment","litter","climate change"];
+
+/* ---------- HELPERS ---------- */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function beep(f=700,d=.15){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d);}catch(e){}}
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- TABS ---------- */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("section").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); $(b.dataset.tab).classList.add("active");
+});
+
+/* ---------- FLASHCARDS ---------- */
+const CATS=["All","Problems","Solutions","Word families","Key words"];
+let deck=[...words], fi=0;
+$("cats").innerHTML=CATS.map(c=>`<button class="chip${c==="All"?" on":""}" data-c="${c}">${c}</button>`).join("");
+document.querySelectorAll("#cats .chip").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#cats .chip").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+  deck=words.filter(w=>b.dataset.c==="All"||w.c===b.dataset.c); fi=0; showCard();
+});
+function showCard(){
+  const w=deck[fi]; $("card").classList.remove("flipped");
+  setTimeout(()=>{ $("fEm").textContent=w.e; $("fWord").textContent=w.w; $("fCat").textContent=w.c; $("fDef").textContent=w.d; $("fEx").textContent="“"+w.x+"”"; },150);
+  $("fCount").textContent=`${fi+1} / ${deck.length}`;
+}
+$("card").onclick=()=>$("card").classList.toggle("flipped");
+$("fNext").onclick=()=>{fi=(fi+1)%deck.length;showCard();};
+$("fPrev").onclick=()=>{fi=(fi-1+deck.length)%deck.length;showCard();};
+$("fShuf").onclick=()=>{deck=shuffle(deck);fi=0;showCard();};
+showCard();
+
+/* ---------- GOOD OR BAD ---------- */
+let sDeck=[], si=0, sScore=0;
+function startSort(){ sDeck=shuffle(sorts).slice(0,10); si=0; sScore=0; showSort(); }
+function showSort(){
+  if(si>=sDeck.length){
+    const m=sScore>=9?"Planet hero! 🌍🌟":sScore>=7?"Great job! 👏":"Good try! Play again.";
+    $("sortBody").innerHTML=`<div class="result"><div class="big">${sScore} / ${sDeck.length}</div><p>${m}</p><button class="btn sun" id="sAgain">Play again</button></div>`;
+    $("sAgain").onclick=startSort; return;
+  }
+  const it=sDeck[si];
+  $("sortBody").innerHTML=`
+    <div class="bar"><span style="width:${si/sDeck.length*100}%"></span></div>
+    <p class="meta">${si+1} of ${sDeck.length} · Score ${sScore}</p>
+    <div class="sort-em">${it.e}</div>
+    <p class="sort-word">${esc(it.t)}</p>
+    <div class="sort-btns"><button class="g">🌱 Good for the planet</button><button class="b">⚠️ Bad for the planet</button></div>
+    <p class="why" id="why"></p>`;
+  const [gb,bb]=document.querySelectorAll(".sort-btns button");
+  const answer=(choseGood)=>{
+    const ok=choseGood===it.g;
+    gb.disabled=bb.disabled=true;
+    (it.g?gb:bb).classList.add("right"); if(!ok)(choseGood?gb:bb).classList.add("wrong");
+    if(ok){sScore++;beep(760);}else beep(220,.25);
+    $("why").textContent=(ok?"✅ ":"❌ ")+it.why;
+    setTimeout(()=>{si++;showSort();},1800);
+  };
+  gb.onclick=()=>answer(true); bb.onclick=()=>answer(false);
+}
+startSort();
+
+/* ---------- O.R.E.O. BUILDER ---------- */
+let bOrder=shuffle(builds.map((_,i)=>i)), bi=0, placed=[], pool=[];
+function startBuild(){ const b=builds[bOrder[bi%builds.length]]; placed=[null,null,null,null]; pool=shuffle(b.s.map((t,i)=>({t,i}))); renderBuild(); }
+function renderBuild(checked=false){
+  const b=builds[bOrder[bi%builds.length]];
+  $("buildBody").innerHTML=`
+    <p class="meta">Answer ${bi%builds.length+1} of ${builds.length}</p>
+    <div class="builder-q">“${esc(b.q)}”</div>
+    <div class="slots">${SLOTS.map(([l,n],k)=>{const p=placed[k];let cls="fill"+(p?" filled":"");if(checked&&p)cls+=p.i===k?" ok":" no";
+      return `<div class="slot"><div class="lab">${l}<small>${n}</small></div><div class="${cls}" data-k="${k}">${p?esc(p.t):"Tap a sentence below"}</div></div>`;}).join("")}</div>
+    <div class="pool">${pool.map((p,j)=>`<button class="piece" data-j="${j}">${esc(p.t)}</button>`).join("")}</div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn sun" id="bCheck" ${placed.includes(null)?"disabled":""}>Check</button>
+      <button class="btn ghost" id="bReset">Reset</button>
+      <button class="btn" id="bNext">Next answer →</button>
+    </div>
+    <p class="hint" id="bMsg"></p>`;
+  document.querySelectorAll("#buildBody .piece").forEach(c=>c.onclick=()=>{const k=placed.indexOf(null);if(k<0)return;placed[k]=pool.splice(+c.dataset.j,1)[0];beep(500,.05);renderBuild();});
+  document.querySelectorAll("#buildBody .fill").forEach(f=>f.onclick=()=>{const k=+f.dataset.k;if(!placed[k])return;pool.push(placed[k]);placed[k]=null;renderBuild();});
+  $("bCheck").onclick=()=>{
+    const right=placed.filter((p,k)=>p&&p.i===k).length; renderBuild(true);
+    $("bMsg").innerHTML=right===4?"<span style='color:#1F7A55'>🍪 Perfect O.R.E.O.! Now read it aloud.</span>":`${right} of 4 correct. Tap the red ones to move them.`;
+    beep(right===4?880:300,.25);
+  };
+  $("bReset").onclick=startBuild; $("bNext").onclick=()=>{bi++;startBuild();};
+}
+startBuild();
+
+/* ---------- SPEAK ---------- */
+let qDeck=[], tInt=null; const CIRC=295.3;
+$("checks").innerHTML=["O · Opinion","R · Reason","E · Example","O · Opinion"].map(c=>`<label class="check"><input type="checkbox">${c}</label>`).join("");
+document.querySelectorAll(".check input").forEach(i=>i.onchange=()=>{i.parentElement.classList.toggle("on",i.checked);if(document.querySelectorAll(".check input:checked").length===4)beep(880,.3);});
+$("bank").innerHTML=BANK.map(b=>`<button class="chip">${esc(b)}</button>`).join("");
+function countBank(){const n=document.querySelectorAll("#bank .chip.on").length;$("bankCount").textContent=`${n} new word${n===1?"":"s"} used`+(n>=6?" 🏆 Superstar!":n>=3?" 🌟 Great!":"");}
+document.querySelectorAll("#bank .chip").forEach(c=>c.onclick=()=>{c.classList.toggle("on");countBank();});
+function resetT(){clearInterval(tInt);tInt=null;$("tArc").style.strokeDashoffset=0;$("tNum").textContent="45";$("tGo").textContent="Start 45 seconds";}
+$("newQ").onclick=()=>{
+  if(!qDeck.length) qDeck=shuffle(questions);
+  $("tQ").textContent="“"+qDeck.pop()+"”"; resetT(); $("tGo").disabled=false;
+  document.querySelectorAll(".check input").forEach(i=>{i.checked=false;i.parentElement.classList.remove("on");});
+  document.querySelectorAll("#bank .chip").forEach(c=>c.classList.remove("on")); countBank();
+};
+$("tGo").onclick=()=>{
+  if(tInt){resetT();return;}
+  let left=45; $("tGo").textContent="Stop";
+  tInt=setInterval(()=>{left--;$("tNum").textContent=left;$("tArc").style.strokeDashoffset=CIRC*(1-left/45);
+    if(left<=0){clearInterval(tInt);tInt=null;beep(880,.5);$("tNum").textContent="✓";$("tGo").textContent="Start 45 seconds";}},1000);
+};
+$("phBtn").onclick=()=>$("phr").classList.toggle("show");
+</script>
+</body>
+</html>
