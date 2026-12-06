@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work &amp; Careers · IELTS Band 6 – Anelda Botes</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<style>
+  :root{
+    --ink:#1f2a37; --muted:#5b6675; --bg:#f6f4ef; --card:#ffffff; --line:#e4e0d8;
+    --accent:#c2410c; --accent-soft:#fde8dc;
+    --good:#15803d; --good-soft:#dcfce7; --bad:#b91c1c; --bad-soft:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{max-width:920px;margin:0 auto;padding:28px 20px 4px}
+  .back{display:inline-block;margin-bottom:14px;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px}
+  .back:hover{border-color:#cfc8bb}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{margin:4px 0 6px;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.2}
+  .sub{margin:0;color:var(--muted)}
+  nav{max-width:920px;margin:18px auto 0;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap}
+  nav button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer}
+  nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  main{max-width:920px;margin:0 auto;padding:16px 20px 56px}
+  .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .panel.active{display:block}
+  .panel h2{margin:0 0 4px;font-size:1.35rem}
+  .hint{color:var(--muted);margin:0 0 18px}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .pill{background:var(--accent-soft);color:var(--accent);font-weight:700;padding:6px 12px;border-radius:999px;font-size:.9rem}
+  .btn{font:inherit;font-weight:600;border:none;background:var(--accent);color:#fff;padding:10px 18px;border-radius:10px;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn:disabled{opacity:.4;cursor:default}
+
+  /* Match */
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .tile{font:inherit;font-size:1.05rem;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;transition:transform .1s}
+  .tile:hover{border-color:#cfc8bb}
+  .tile.selected{border-color:var(--accent);background:var(--accent-soft)}
+  .tile.matched{border-color:var(--good);background:var(--good-soft);color:var(--good);cursor:default}
+  .tile.wrong{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .example{min-height:52px;margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--bg);color:var(--ink)}
+  .example b{color:var(--good)}
+
+  /* Upgrade */
+  .q{font-size:1.25rem;font-weight:700;margin:6px 0 16px}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .opt{display:block;width:100%;font:inherit;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:#cfc8bb}
+  .opt:disabled{cursor:default}
+  .opt.right{border-color:var(--good);background:var(--good-soft)}
+  .opt.picked-wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .why{display:none;font-size:.92rem;margin-top:6px;color:var(--muted)}
+  .opt.show .why{display:block}
+
+  /* Speak */
+  .modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .card{border:2px dashed var(--line);border-radius:16px;padding:22px;min-height:150px;background:#fffdf9}
+  .card .q{margin-top:4px}
+  .card ul{margin:6px 0 0;padding-left:20px}
+  .timer{display:flex;align-items:center;gap:14px;margin:18px 0;flex-wrap:wrap}
+  .clock{font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums;min-width:110px}
+  .phase{font-weight:700;color:var(--accent)}
+  .clock.done{color:var(--bad)}
+  .words{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .chip{font:inherit;border:2px solid var(--line);background:#fff;padding:7px 12px;border-radius:999px;cursor:pointer}
+  .chip.used{border-color:var(--good);background:var(--good-soft);color:var(--good);text-decoration:line-through}
+  .linkers{margin-top:20px;padding:14px 16px;background:var(--bg);border-radius:12px;font-size:.95rem}
+  .linkers b{display:block;margin-bottom:4px}
+  .done-box{text-align:center;padding:30px 10px}
+  .done-box .big{font-size:2.6rem;font-weight:800;color:var(--accent)}
+  @media (max-width:560px){ .tile{font-size:.95rem;padding:10px} .panel{padding:18px} }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="ielts.html#band6">← IELTS</a>
+  <div class="eyebrow">IELTS Speaking · Band 6</div>
+  <h1>Work &amp; Careers</h1>
+  <p class="sub">Learn the vocabulary, make your answers longer, then practise speaking.</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="match">1 · Collocations</button>
+  <button data-tab="upgrade">2 · Better Answers</button>
+  <button data-tab="speak">3 · Speaking Challenge</button>
+</nav>
+
+<main>
+  <!-- ROUND 1 -->
+  <section class="panel active" id="match">
+    <div class="bar">
+      <div>
+        <h2>Match the collocations</h2>
+        <p class="hint" style="margin:0">Click a word on the left, then the phrase that goes with it.</p>
+      </div>
+      <span class="pill" id="matchScore">0 / 8</span>
+    </div>
+    <div class="match">
+      <div class="col" id="leftCol"></div>
+      <div class="col" id="rightCol"></div>
+    </div>
+    <div class="example" id="example">Each correct match shows an example sentence here.</div>
+    <div style="margin-top:14px"><button class="btn ghost" id="matchReset">Shuffle &amp; restart</button></div>
+  </section>
+
+  <!-- ROUND 2 -->
+  <section class="panel" id="upgrade">
+    <div class="bar">
+      <div>
+        <h2>Which answer sounds like Band 6?</h2>
+        <p class="hint" style="margin:0">Pick the best answer. Look for a reason, an example and accurate grammar.</p>
+      </div>
+      <span class="pill" id="upScore">Score: 0</span>
+    </div>
+    <div id="upBody"></div>
+  </section>
+
+  <!-- ROUND 3 -->
+  <section class="panel" id="speak">
+    <h2>Speaking challenge</h2>
+    <p class="hint">Choose a part to get a random question. Start the timer and try to use all three target words.</p>
+    <div class="modes">
+      <button class="btn" data-part="1">Part 1 card</button>
+      <button class="btn" data-part="2">Part 2 cue card</button>
+      <button class="btn" data-part="3">Part 3 card</button>
+    </div>
+    <div class="card" id="speakCard">
+      <span class="tag">Ready?</span>
+      <div class="q">Click a button above to get your first question.</div>
+    </div>
+    <div class="timer">
+      <div class="clock" id="clock">0:00</div>
+      <div class="phase" id="phase"></div>
+      <button class="btn" id="startBtn" disabled>Start timer</button>
+      <button class="btn ghost" id="resetBtn" disabled>Reset</button>
+    </div>
+    <div>
+      <span class="tag">Target words: click when you use one</span>
+      <div class="words" id="words"></div>
+    </div>
+    <div class="linkers">
+      <b>Useful phrases for longer answers</b>
+      I'd say that… · The main reason is… · For example, / For instance,… · On the other hand,… · That's why… · In the long run,…
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- helpers ---------- */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = id => document.getElementById(id);
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  $(b.dataset.tab).classList.add('active');
+}));
+
+/* ---------- ROUND 1: collocations ---------- */
+const pairs = [
+  ["apply for", "a job", "I <b>applied for a job</b> at a bank last month."],
+  ["climb", "the career ladder", "She wants to <b>climb the career ladder</b> and become a manager."],
+  ["earn", "a good salary", "Engineers usually <b>earn a good salary</b> in my country."],
+  ["meet", "a deadline", "We worked late to <b>meet the deadline</b>."],
+  ["gain", "work experience", "Internships help students <b>gain work experience</b>."],
+  ["work", "long hours", "Doctors often <b>work long hours</b>, including weekends."],
+  ["get", "a promotion", "He <b>got a promotion</b> after two years."],
+  ["run", "your own business", "My dream is to <b>run my own business</b> one day."]
+];
+let selL = null, selR = null, matched = 0, busy = false;
+
+function renderMatch() {
+  matched = 0; selL = selR = null; busy = false;
+  $('matchScore').textContent = `0 / ${pairs.length}`;
+  $('example').innerHTML = 'Each correct match shows an example sentence here.';
+  const make = (side, idx) => {
+    const b = document.createElement('button');
+    b.className = 'tile';
+    b.dataset.i = idx;
+    b.textContent = pairs[idx][side === 'L' ? 0 : 1];
+    b.addEventListener('click', () => pick(side, b));
+    return b;
+  };
+  const ids = pairs.map((_, i) => i);
+  $('leftCol').replaceChildren(...shuffle(ids).map(i => make('L', i)));
+  $('rightCol').replaceChildren(...shuffle(ids).map(i => make('R', i)));
+}
+
+function pick(side, btn) {
+  if (busy || btn.classList.contains('matched')) return;
+  const col = side === 'L' ? $('leftCol') : $('rightCol');
+  col.querySelectorAll('.selected').forEach(x => x.classList.remove('selected'));
+  btn.classList.add('selected');
+  if (side === 'L') selL = btn; else selR = btn;
+  if (selL && selR) checkMatch();
+}
+
+function checkMatch() {
+  const a = selL, b = selR;
+  selL = selR = null;
+  a.classList.remove('selected'); b.classList.remove('selected');
+  if (a.dataset.i === b.dataset.i) {
+    a.classList.add('matched'); b.classList.add('matched');
+    matched++;
+    $('matchScore').textContent = `${matched} / ${pairs.length}`;
+    $('example').innerHTML = pairs[a.dataset.i][2];
+    if (matched === pairs.length) {
+      $('example').innerHTML = '🎉 All matched! Now try to use three of these in Round 3.';
+    }
+  } else {
+    busy = true;
+    a.classList.add('wrong'); b.classList.add('wrong');
+    setTimeout(() => { a.classList.remove('wrong'); b.classList.remove('wrong'); busy = false; }, 600);
+  }
+}
+$('matchReset').addEventListener('click', renderMatch);
+
+/* ---------- ROUND 2: better answers ---------- */
+const upgrades = [
+  { part: "Part 1", q: "Do you like your job?", options: [
+    { t: "Yes, I like it.", ok: false, why: "Too short. The examiner can't assess your English from four words." },
+    { t: "Yes, I do, mainly because my colleagues are really supportive. For example, they always help out when we have a tight deadline.", ok: true, why: "Answer + reason + example. This is how a Band 6 answer is built." },
+    { t: "Yes. My job is very good job and I am like it very much.", ok: false, why: "Grammar mistakes (a very good job / I like it) pull the score down." }
+  ]},
+  { part: "Part 1", q: "What job did you want to do when you were a child?", options: [
+    { t: "Child I want doctor because doctor is good money and help people and many people like doctor.", ok: false, why: "Missing past tense, articles and linking words. 'Doctor' is repeated too often." },
+    { t: "I wanted to be a doctor.", ok: false, why: "Correct grammar, but much too short. Add why, and whether you still want to." },
+    { t: "When I was a kid, I really wanted to be a pilot because I loved the idea of travelling. But as I got older, I realised I was more interested in teaching.", ok: true, why: "Uses the past tense correctly and shows how things changed over time." }
+  ]},
+  { part: "Part 3", q: "Is salary the most important thing when choosing a job?", options: [
+    { t: "I'd say it's important, but not the most important thing. If people earn a good salary but hate what they do, they often feel stressed. So I think job satisfaction matters more in the long run.", ok: true, why: "Gives a clear opinion, explains the result, and finishes with a conclusion." },
+    { t: "Yes, money is important.", ok: false, why: "Part 3 needs a developed opinion with reasons." },
+    { t: "No. Because job satisfaction. Is more important.", ok: false, why: "These are sentence fragments, not complete sentences." }
+  ]},
+  { part: "Part 3", q: "Why do some people change jobs often?", options: [
+    { t: "Because they want.", ok: false, why: "Incomplete, with no real reason given." },
+    { t: "People change job because job is boring and boss is bad and money is bad and they want new job.", ok: false, why: "One long chain of 'and'. Try linkers like 'while', 'also' or 'another reason is'." },
+    { t: "There are a few reasons. Some people want better career prospects, while others are looking for a higher salary. Also, many young people want to try different things before they settle down.", ok: true, why: "Several reasons, organised with linking words." }
+  ]},
+  { part: "Part 3", q: "Do you think more people will work from home in the future?", options: [
+    { t: "Working from home is when you do your job at your house.", ok: false, why: "This defines the term but doesn't answer the question." },
+    { t: "Yes, I think so, especially in industries like IT and marketing. Technology makes online meetings easy, and many employees prefer flexible hours. However, jobs like nursing will always need people on site.", ok: true, why: "Predicts, gives reasons, and shows the other side with 'However'." },
+    { t: "Maybe yes, maybe no. I don't know.", ok: false, why: "Don't avoid the question. If you're unsure, say 'It's hard to say, but…' and give an idea." }
+  ]},
+  { part: "Part 3", q: "What makes a good manager?", options: [
+    { t: "A manager must be kind, must be smart, must be funny, must be fair, must be strong.", ok: false, why: "Just a list with no explanation. Develop one or two ideas fully instead." },
+    { t: "In my opinion, a good manager should be a good listener. For instance, my first boss always asked for our ideas, which made the whole team feel valued and motivated.", ok: true, why: "One main idea, backed up with a personal example." },
+    { t: "A good manager is good.", ok: false, why: "This says nothing. Explain what 'good' actually means." }
+  ]}
+];
+let upIndex = 0, upScore = 0, upOrder = [];
+
+function startUpgrade() { upIndex = 0; upScore = 0; upOrder = shuffle(upgrades.map((_, i) => i)); renderUpgrade(); }
+
+function renderUpgrade() {
+  $('upScore').textContent = `Score: ${upScore} / ${upgrades.length}`;
+  const body = $('upBody');
+  if (upIndex >= upgrades.length) {
+    body.innerHTML = `<div class="done-box"><div class="big">${upScore} / ${upgrades.length}</div>
+      <p>Remember the formula: <b>Answer → Reason → Example</b>.</p>
+      <button class="btn" id="upAgain">Play again</button></div>`;
+    $('upAgain').addEventListener('click', startUpgrade);
+    return;
+  }
+  const item = upgrades[upOrder[upIndex]];
+  body.innerHTML = `<span class="tag">${item.part} · Question ${upIndex + 1} of ${upgrades.length}</span>
+    <div class="q">“${item.q}”</div><div id="opts"></div>
+    <div style="text-align:right;margin-top:8px"><button class="btn" id="upNext" disabled>Next →</button></div>`;
+  const opts = $('opts');
+  shuffle(item.options).forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `${o.t}<div class="why">${o.ok ? '✅ ' : '❌ '}${o.why}</div>`;
+    b.dataset.ok = o.ok;
+    b.addEventListener('click', () => answer(b));
+    opts.appendChild(b);
+  });
+  $('upNext').addEventListener('click', () => { upIndex++; renderUpgrade(); });
+}
+
+function answer(btn) {
+  const all = document.querySelectorAll('#opts .opt');
+  all.forEach(b => {
+    b.disabled = true;
+    b.classList.add('show');
+    if (b.dataset.ok === 'true') b.classList.add('right');
+  });
+  if (btn.dataset.ok === 'true') upScore++;
+  else btn.classList.add('picked-wrong');
+  $('upScore').textContent = `Score: ${upScore} / ${upgrades.length}`;
+  $('upNext').disabled = false;
+}
+
+/* ---------- ROUND 3: speaking ---------- */
+const speak = {
+  1: [
+    "Do you work or are you a student?",
+    "What do you like most about your job or your studies?",
+    "What job did you want to do when you were a child?",
+    "Do you prefer working in the morning or in the evening? Why?",
+    "Would you like to change your job in the future?",
+    "Do you prefer working alone or in a team?",
+    "What jobs are popular in your country?"
+  ],
+  2: [
+    { q: "Describe a job you would like to do in the future.", say: ["what the job is", "what skills you need for it", "how you could get this job", "and explain why you would like to do it."] },
+    { q: "Describe a person you know who has an interesting job.", say: ["who the person is", "what their job is", "what they do every day", "and explain why you think the job is interesting."] },
+    { q: "Describe a time when you worked in a team.", say: ["what the task was", "who was in the team", "what you did", "and explain how you felt about working in this team."] },
+    { q: "Describe your first job or part-time job.", say: ["what the job was", "how you got it", "what you did there", "and explain what you learned from it."] }
+  ],
+  3: [
+    "Is salary the most important thing when choosing a job?",
+    "Should schools teach students about different careers?",
+    "How has technology changed the way people work?",
+    "Why do some young people prefer to be self-employed?",
+    "Is it better to work for a big company or a small one?",
+    "Do you think people should stay in the same job for their whole life?",
+    "What are the advantages and disadvantages of working from home?"
+  ]
+};
+const targetWords = ["job satisfaction", "work-life balance", "well-paid", "demanding", "colleagues", "career prospects", "flexible hours", "promotion", "deadline", "self-employed", "experience", "skills"];
+const times = { 1: [["Speak", 30]], 2: [["Prepare", 60], ["Speak", 120]], 3: [["Speak", 60]] };
+
+let curPart = null, phases = [], phaseIdx = 0, remaining = 0, tick = null;
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+function newCard(part) {
+  stopTimer();
+  curPart = part;
+  const list = speak[part];
+  const item = list[Math.floor(Math.random() * list.length)];
+  const card = $('speakCard');
+  if (part == 2) {
+    card.innerHTML = `<span class="tag">Part 2 · Cue card</span><div class="q">${item.q}</div>
+      <span class="tag">You should say:</span><ul>${item.say.map(s => `<li>${s}</li>`).join('')}</ul>`;
+  } else {
+    card.innerHTML = `<span class="tag">Part ${part}</span><div class="q">${item}</div>`;
+  }
+  $('words').replaceChildren(...shuffle(targetWords).slice(0, 3).map(w => {
+    const c = document.createElement('button');
+    c.className = 'chip'; c.textContent = w;
+    c.addEventListener('click', () => c.classList.toggle('used'));
+    return c;
+  }));
+  resetTimer();
+  $('startBtn').disabled = false; $('resetBtn').disabled = false;
+}
+
+function resetTimer() {
+  stopTimer();
+  phases = times[curPart]; phaseIdx = 0; remaining = phases[0][1];
+  $('clock').textContent = fmt(remaining); $('clock').classList.remove('done');
+  $('phase').textContent = phases.length > 1 ? `${phases[0][0]}: 1 minute` : '';
+  $('startBtn').textContent = 'Start timer'; $('startBtn').disabled = false;
+}
+
+function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+
+function startTimer() {
+  if (tick) { stopTimer(); $('startBtn').textContent = 'Resume'; return; }
+  $('startBtn').textContent = 'Pause';
+  $('phase').textContent = phases[phaseIdx][0] + '…';
+  tick = setInterval(() => {
+    remaining--;
+    $('clock').textContent = fmt(Math.max(remaining, 0));
+    if (remaining <= 0) {
+      if (phaseIdx < phases.length - 1) {
+        phaseIdx++; remaining = phases[phaseIdx][1];
+        $('clock').textContent = fmt(remaining);
+        $('phase').textContent = phases[phaseIdx][0] + ' now!';
+      } else {
+        stopTimer();
+        $('clock').classList.add('done');
+        $('phase').textContent = "Time's up! Did you use all three words?";
+        $('startBtn').disabled = true;
+      }
+    }
+  }, 1000);
+}
+
+document.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => newCard(Number(b.dataset.part))));
+$('startBtn').addEventListener('click', startTimer);
+$('resetBtn').addEventListener('click', resetTimer);
+
+/* ---------- init ---------- */
+renderMatch();
+startUpgrade();
+</script>
+</body>
+</html>
