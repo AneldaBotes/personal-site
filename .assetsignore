@@ -1,0 +1,8 @@
+worker
+functions
+wrangler.jsonc
+.assetsignore
+.git
+CNAME
+README.md
+node_modules
